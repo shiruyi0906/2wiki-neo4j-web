@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2WikiMultihopQA 多跳问答图数据库系统</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>2WikiMultihopQA 多跳问答图数据库系统</h1>
+      <p>基于 Neo4j + FastAPI 的多跳查询、检索、聚类与可视化平台</p>
+    </div>
+    <div class="badge">Neo4j Graph QA</div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="section-title">
+        <h2>一、数据统计</h2>
+        <button onclick="loadStats()">刷新统计</button>
+      </div>
+      <div id="statsCards" class="stats-grid"></div>
+      <div class="two-columns">
+        <div>
+          <h3>节点类型统计</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>节点标签</th>
+                <th>数量</th>
+              </tr>
+            </thead>
+            <tbody id="labelTable"></tbody>
+          </table>
+        </div>
+        <div>
+          <h3>关系类型统计</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>关系类型</th>
+                <th>数量</th>
+              </tr>
+            </thead>
+            <tbody id="relationTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>二、问题检索</h2>
+      </div>
+      <div class="search-row">
+        <input id="searchInput" value="film" placeholder="输入关键词，例如 film / director / country" />
+        <button onclick="searchQuestions()">搜索问题</button>
+      </div>
+      <div id="searchResults" class="result-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>三、多跳查询</h2>
+      </div>
+      <p class="hint">查询模式：Question → MENTIONS → Entity → RELATED_TO → Entity</p>
+      <div class="search-row">
+        <input id="multiHopInput" value="film" placeholder="输入关键词，例如 film / director / country" />
+        <button onclick="loadMultiHop()">执行多跳查询</button>
+      </div>
+      <div id="multiHopResults" class="result-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>四、简单聚类</h2>
+        <button onclick="loadClusters()">加载聚类结果</button>
+      </div>
+      <p class="hint">聚类方法：以 RELATED_TO 关系数量较高的实体作为中心节点，将其相邻实体归为同一簇。</p>
+      <div id="clusterResults" class="cluster-grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>五、图谱可视化</h2>
+      </div>
+      <div class="search-row">
+        <input id="graphInput" value="film" placeholder="输入关键词，例如 film / director / country" />
+        <button onclick="loadGraph()">生成图谱</button>
+      </div>
+      <div id="graphChart" class="chart-box"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>六、高频实体统计</h2>
+        <button onclick="loadTopEntities()">加载柱状图</button>
+      </div>
+      <div id="entityChart" class="chart-box small-chart"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>数据库课程设计 · Neo4j · 2WikiMultihopQA · Multi-hop QA</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+```
